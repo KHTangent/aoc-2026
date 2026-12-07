@@ -39,12 +39,8 @@ fn solution(input: &str) -> i64 {
 }
 
 fn solution2(input: &str) -> i64 {
-	let mut sum = 0;
-	for line in input.lines() {
-		let num = line.parse::<i64>().unwrap_or(0);
-		sum += num;
-	}
-	sum
+	let s = input.replace("\n", "");
+	calculate_line(&s)
 }
 
 #[cfg(test)]
@@ -66,10 +62,25 @@ o??v???y
 	}
 
 	#[test]
-	#[ignore]
 	fn test_solution2() {
-		let answer = solution2(TEST_INPUT);
-		assert_eq!(answer, 6);
+		let answer = solution2(
+			r"rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r
+",
+		);
+		assert_eq!(answer, 16);
 	}
 }
 
