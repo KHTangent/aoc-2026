@@ -38,15 +38,40 @@ fn solution(input: &[impl Fn(i64) -> i64]) -> i64 {
 		}
 		possible.push(found);
 	}
-	let mut res = HashSet::<i64>::new();
-	for set in possible {
-		res = res.union(&set).map(|&v| v).collect();
-	}
-	res.iter().sum()
+	possible
+		.into_iter()
+		.reduce(|acc, e| acc.union(&e).map(|&n| n).collect())
+		.unwrap()
+		.into_iter()
+		.sum()
 }
 
 fn solution2(input: &[impl Fn(i64) -> i64]) -> i64 {
-	6
+	let mut possible: Vec<HashSet<i64>> = vec![HashSet::<i64>::from([0])];
+	let mut round = 0;
+	let mut done = false;
+	while !done {
+		let mut found = HashSet::<i64>::new();
+		for operation in input {
+			for &value in possible[round].iter() {
+				let calculated = operation(value);
+				if calculated >= 10000 {
+					found.insert(value);
+				} else {
+					found.insert(calculated);
+				}
+			}
+		}
+		done = possible.iter().any(|set| set == &found);
+		possible.push(found);
+		round += 1;
+	}
+	possible
+		.into_iter()
+		.reduce(|acc, e| acc.union(&e).map(|&n| n).collect())
+		.unwrap()
+		.into_iter()
+		.sum()
 }
 
 #[cfg(test)]
@@ -82,6 +107,7 @@ mod tests {
 }
 
 fn main() {
+	// [0->4] [/2] [oct] [8] [*7] [1->9] [*6] [bksp] [9]
 	let input = [
 		make_swap(0, 4),
 		make_divide(2),
