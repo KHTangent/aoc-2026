@@ -1,11 +1,10 @@
 use std::fs;
 
 fn calculate_line(input: &str) -> i64 {
-	for len in 1..(input.len() - 1) {
+	for len in 1..(input.len()) {
 		let mut padded: Vec<char> = input.chars().collect();
-		if padded.len() % len != 0 {
-			let mut padding: Vec<char> = "?".repeat(padded.len() % len).chars().collect();
-			padded.append(&mut padding);
+		while padded.iter().len() % len != 0 {
+			padded.push('?');
 		}
 		let partitioned: Vec<Vec<char>> = (0..padded.len())
 			.step_by(len)
